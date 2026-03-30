@@ -1,0 +1,104 @@
+Build a full-stack School Management Web App with a modern UI and role-based access control.
+
+Tech Stack:
+
+* Frontend: React (or Next.js)
+* Backend: Node.js + Express (optional)
+* Database: Firebase Firestore
+* Authentication: Firebase Authentication
+
+Core Requirements:
+
+1. Authentication System:
+
+* Use Firebase Authentication for login/signup
+* Allow login using username and password
+* Convert username internally into email format (e.g., [username@school.com](mailto:username@school.com))
+* After login, fetch user data from Firestore using UID
+* Display student/teacher/admin name automatically after login
+
+2. Role-Based Access Control:
+   There are 3 roles: Admin, Teacher, Student
+
+* Admin Role:
+
+  * Full access to all features
+  * Manage students and teachers (add/edit/delete)
+  * Assign classes and subjects
+  * Manage timetable
+  * Approve and monitor homework and results
+  * Send notifications
+
+* Teacher Role:
+
+  * Access only assigned class data
+  * Upload and manage:
+
+    * Timetable
+    * Homework
+    * Student results
+  * Cannot access admin controls or other teacher data
+
+* Student Role:
+
+  * View-only dashboard
+  * See:
+
+    * Timetable
+    * Homework
+    * Results
+    * Notifications
+    * Profile details
+  * Cannot edit any data
+
+3. Database Structure (Firestore):
+
+* users collection:
+
+  * uid
+  * name
+  * role (admin / teacher / student)
+  * class (for students)
+* homework collection
+* timetable collection
+* results collection
+* notifications collection
+
+4. App Flow:
+
+* User logs in via Firebase Authentication
+* Fetch UID → get role from Firestore
+* Redirect user based on role:
+
+  * Admin → Admin Dashboard
+  * Teacher → Teacher Panel
+  * Student → Student Dashboard
+
+5. UI/UX:
+
+same ui and ux  
+
+6. Security:
+
+* Use Firebase Firestore security rules
+* Only admin can modify users
+* Teachers can only write their own content
+* Students have read-only access
+
+7. Extra Features:
+
+* Notification system
+* Attendance module (optional)
+* Holiday list
+* Profile page for all users
+
+Output:
+
+* Well-structured React components
+* Firebase integration code
+* Role-based routing logic
+* Clean folder structure
+* Ready-to-deploy project
+
+Goal:
+Build a scalable, secure, and easy-to-use school management SaaS app with clear separation of roles and smooth authentication flow.
