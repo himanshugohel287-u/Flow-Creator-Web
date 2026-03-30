@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
-import { GraduationCap, Eye, EyeOff, LogIn } from "lucide-react";
+import { GraduationCap, Eye, EyeOff, LogIn, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Login() {
-  const { login } = useAuth();
+  const { login, bypassLogin } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -122,6 +122,27 @@ export default function Login() {
             <p className="text-center text-xs text-muted-foreground pt-2">
               Use your school-provided username and password
             </p>
+
+            <div className="border-t border-border/60 pt-4">
+              <p className="text-center text-xs text-muted-foreground mb-3">— Demo Access —</p>
+              <div className="grid grid-cols-3 gap-2">
+                <button type="button" onClick={() => bypassLogin("student")}
+                  className="py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition-colors flex flex-col items-center gap-1">
+                  <Zap className="w-3.5 h-3.5" />
+                  Student
+                </button>
+                <button type="button" onClick={() => bypassLogin("teacher")}
+                  className="py-2 rounded-xl text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 transition-colors flex flex-col items-center gap-1">
+                  <Zap className="w-3.5 h-3.5" />
+                  Teacher
+                </button>
+                <button type="button" onClick={() => bypassLogin("admin")}
+                  className="py-2 rounded-xl text-xs font-semibold bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 transition-colors flex flex-col items-center gap-1">
+                  <Zap className="w-3.5 h-3.5" />
+                  Admin
+                </button>
+              </div>
+            </div>
           </form>
         </div>
       </motion.div>

@@ -22,6 +22,7 @@ interface AuthContextType {
   loading: boolean;
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  bypassLogin: (role?: UserRole) => void;
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -58,10 +59,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function logout() {
     await signOut(auth);
+    setCurrentUser(null);
+    setAppUser(null);
+  }
+
+  function bypassLogin(role: UserRole = "student") {
+    const mockUser = { uid: "bypass-demo", name: "Hima", role, email: "hima@amarnath.school" } as AppUser;
+    setAppUser(mockUser);
+    setCurrentUser({ uid: "bypass-demo", email: "hima@amarnath.school" } as any);
   }
 
   return (
-    <AuthContext.Provider value={{ currentUser, appUser, loading, login, logout }}>
+    <AuthContext.Provider value={{ currentUser, appUser, loading, login, logout, bypassLogin }}>
       {children}
     </AuthContext.Provider>
   );
