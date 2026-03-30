@@ -1,0 +1,23 @@
+packages:
+  "framer-motion": "For smooth page transitions and interactive animations"
+  "date-fns": "For date formatting and calendar logic in Attendance and Homework"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes safely"
+  "react-hook-form": "For the leave application form"
+  "@hookform/resolvers": "For zod validation with react-hook-form"
+  "zod": "For form validation schemas"
+
+images:
+  - path: "artifacts/school-app/public/images/hero-bg.png"
+    description: "Abstract soft gradient mesh background blending teal, mint, and soft pink, clean modern aesthetic, light theme"
+    aspect_ratio: "16:9"
+  - path: "artifacts/school-app/public/images/avatar-placeholder.png"
+    description: "Cute 3D illustration of a school student avatar, clean modern, soft colors, teal background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/school-app/public/images/school-building.png"
+    description: "Beautiful modern illustration of a school building, flat design style with teal and pink accents"
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated hooks from @workspace/api-client-react for all API interactions as specified.
+  - Gujarati labels used for dashboard grid as requested.

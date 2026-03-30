@@ -1,22 +1,36 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Amarnath Education Network API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: students
+    description: Student operations
+  - name: timetable
+    description: Timetable operations
+  - name: attendance
+    description: Attendance operations
+  - name: homework
+    description: Homework operations
+  - name: results
+    description: Results operations
+  - name: fees
+    description: Fees operations
+  - name: leave
+    description: Leave application operations
+  - name: notifications
+    description: Notification operations
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +38,153 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /students/profile:
+    get:
+      operationId: getStudentProfile
+      tags: [students]
+      summary: Get student profile
+      responses:
+        "200":
+          description: Student profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfile"
+
+  /timetable:
+    get:
+      operationId: getTimetable
+      tags: [timetable]
+      summary: Get timetable
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [daily, test, exam]
+          required: false
+      responses:
+        "200":
+          description: Timetable data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TimetableResponse"
+
+  /attendance:
+    get:
+      operationId: getAttendance
+      tags: [attendance]
+      summary: Get attendance records
+      parameters:
+        - name: month
+          in: query
+          schema:
+            type: integer
+          required: false
+        - name: year
+          in: query
+          schema:
+            type: integer
+          required: false
+      responses:
+        "200":
+          description: Attendance records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AttendanceResponse"
+
+  /homework:
+    get:
+      operationId: getHomework
+      tags: [homework]
+      summary: Get homework list
+      responses:
+        "200":
+          description: Homework list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HomeworkResponse"
+
+  /results:
+    get:
+      operationId: getResults
+      tags: [results]
+      summary: Get results
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [test, term1, term2]
+          required: false
+      responses:
+        "200":
+          description: Results data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResultsResponse"
+
+  /fees:
+    get:
+      operationId: getFees
+      tags: [fees]
+      summary: Get fees details
+      responses:
+        "200":
+          description: Fees data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeesResponse"
+
+  /leave:
+    get:
+      operationId: getLeaveApplications
+      tags: [leave]
+      summary: Get leave applications
+      responses:
+        "200":
+          description: Leave applications list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveListResponse"
+    post:
+      operationId: submitLeaveApplication
+      tags: [leave]
+      summary: Submit leave application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaveApplicationInput"
+      responses:
+        "200":
+          description: Leave submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaveApplication"
+
+  /notifications:
+    get:
+      operationId: getNotifications
+      tags: [notifications]
+      summary: Get notifications
+      responses:
+        "200":
+          description: Notifications list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationsResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +195,284 @@ components:
       required:
         - status
 
+    StudentProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        standard:
+          type: string
+        section:
+          type: string
+        birthDate:
+          type: string
+        address:
+          type: string
+        contactNo:
+          type: string
+        email:
+          type: string
+        aadharNo:
+          type: string
+        aadharDiseNo:
+          type: string
+      required:
+        - id
+        - name
+        - standard
+        - section
+
+    TimetableEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        day:
+          type: string
+        time:
+          type: string
+        subject:
+          type: string
+        type:
+          type: string
+          enum: [daily, test, exam]
+      required:
+        - id
+        - day
+        - time
+        - subject
+        - type
+
+    TimetableResponse:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimetableEntry"
+      required:
+        - entries
+
+    AttendanceRecord:
+      type: object
+      properties:
+        date:
+          type: string
+        status:
+          type: string
+          enum: [present, absent, holiday]
+      required:
+        - date
+        - status
+
+    AttendanceResponse:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/AttendanceRecord"
+        totalPresent:
+          type: integer
+        totalAbsent:
+          type: integer
+        totalDays:
+          type: integer
+      required:
+        - records
+        - totalPresent
+        - totalAbsent
+        - totalDays
+
+    HomeworkEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+        subject:
+          type: string
+        description:
+          type: string
+      required:
+        - id
+        - date
+        - subject
+
+    HomeworkResponse:
+      type: object
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/HomeworkEntry"
+      required:
+        - entries
+
+    ResultEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+        subjectName:
+          type: string
+        marksObtained:
+          type: number
+        totalMarks:
+          type: number
+        type:
+          type: string
+          enum: [test, term1, term2]
+      required:
+        - id
+        - date
+        - subjectName
+        - marksObtained
+        - totalMarks
+        - type
+
+    ResultsResponse:
+      type: object
+      properties:
+        studentName:
+          type: string
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/ResultEntry"
+      required:
+        - studentName
+        - results
+
+    FeeEntry:
+      type: object
+      properties:
+        id:
+          type: integer
+        feeType:
+          type: string
+        amount:
+          type: number
+        discount:
+          type: number
+        date:
+          type: string
+      required:
+        - id
+        - feeType
+        - amount
+        - discount
+        - date
+
+    FeesReport:
+      type: object
+      properties:
+        compulsory:
+          type: number
+        optional:
+          type: number
+        paid:
+          type: number
+        balance:
+          type: number
+      required:
+        - compulsory
+        - optional
+        - paid
+        - balance
+
+    FeesResponse:
+      type: object
+      properties:
+        studentName:
+          type: string
+        standard:
+          type: string
+        fees:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeeEntry"
+        report:
+          $ref: "#/components/schemas/FeesReport"
+      required:
+        - studentName
+        - standard
+        - fees
+        - report
+
+    LeaveApplication:
+      type: object
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+        from:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+      required:
+        - id
+        - date
+        - from
+
+    LeaveApplicationInput:
+      type: object
+      properties:
+        date:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+      required:
+        - date
+        - subject
+        - message
+
+    LeaveListResponse:
+      type: object
+      properties:
+        applications:
+          type: array
+          items:
+            $ref: "#/components/schemas/LeaveApplication"
+      required:
+        - applications
+
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        date:
+          type: string
+        message:
+          type: string
+        time:
+          type: string
+      required:
+        - id
+        - title
+        - date
+        - message
+        - time
+
+    NotificationsResponse:
+      type: object
+      properties:
+        notifications:
+          type: array
+          items:
+            $ref: "#/components/schemas/Notification"
+      required:
+        - notifications
