@@ -19,9 +19,15 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Application
 
-**Amarnath Education Network** — School management web app for students/parents.
+**Amarnath Education Network** — School management web app with role-based access.
 
-### Features
+### Authentication
+- Firebase Auth + Firestore for user roles
+- Username → `username@amarnath.school` email conversion
+- Roles: `admin`, `teacher`, `student` stored in Firestore `users` collection
+- First-time admin setup at `/setup` (creates admin Firebase user + Firestore doc)
+
+### Student Features (PostgreSQL backend via /api)
 - Dashboard with student info and 3x3 icon grid (Gujarati labels)
 - Time-Table (Daily/Test/Exam tabs, day-wise schedule)
 - Attendance (Hajri Patrak) with monthly calendar view
@@ -29,9 +35,27 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - Results (Test/Term-1/Term-2 tabs) with marks table
 - Fees details and fees report
 - Leave Application form + history
-- Notifications list
-- Student Profile page
+- Notifications (reads Firestore first, falls back to Express API)
+- Student Profile page with working logout
 - Live Class placeholder
+
+### Admin Features (Firestore)
+- AdminDashboard — overview cards
+- ManageStudents — CRUD + creates Firebase Auth user
+- ManageTeachers — teacher management
+- AdminNotifications — post notifications to Firestore
+
+### Teacher Features (Firestore)
+- TeacherDashboard
+- TeacherHomework — post homework
+- TeacherResults — enter marks
+- TeacherTimetable — manage timetable
+- TeacherAttendance — mark attendance
+
+### Firestore Collections
+- `users` — uid, name, role, email
+- `notifications` — title, message, date, createdAt
+- `homework`, `timetable`, `results`, `attendance` (teacher-managed)
 
 ### School Info
 Amarnath Education Network, Ramnagar Society, Nava Thorala, Rajkot - 360003

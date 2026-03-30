@@ -2,11 +2,13 @@ import { AppLayout } from "@/components/AppLayout";
 import { PageHeader } from "@/components/PageHeader";
 import { PageTransition } from "@/components/PageTransition";
 import { useGetStudentProfile } from "@workspace/api-client-react";
-import { User, MapPin, Phone, Mail, CreditCard, Calendar } from "lucide-react";
+import { User, MapPin, Phone, Mail, CreditCard, Calendar, LogOut } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Profile() {
   const { data: profile, isLoading } = useGetStudentProfile();
+  const { logout } = useAuth();
 
   return (
     <AppLayout>
@@ -58,7 +60,8 @@ export default function Profile() {
               </div>
               
               <div className="px-6 py-4 bg-secondary/30 border-t border-border/50 text-center">
-                <button className="text-destructive font-medium text-sm hover:underline">
+                <button onClick={logout} className="flex items-center justify-center gap-2 mx-auto text-destructive font-medium text-sm hover:underline">
+                  <LogOut className="w-4 h-4" />
                   Logout Account
                 </button>
               </div>
